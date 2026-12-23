@@ -16,4 +16,5 @@ Checked 23 December 2026. OFFICIAL means the platform's or project's own page; U
   https://exiftool.org/TagNames/EXIF.html and https://exiftool.org/TagNames/GPS.html (OFFICIAL)
 - Browsers apply EXIF orientation by default (`image-orientation: from-image`):
   https://developer.mozilla.org/en-US/docs/Web/CSS/image-orientation (OFFICIAL)
-- ImageMagick: at quality 90 or more JPEG chroma is not downsampled. https://imagemagick.org/command-line-options/ (OFFICIAL)
+- ImageMagick: at quality 90 or more JPEG chroma is not downsampled when no -sampling-factor is given and the source
+  is not a JPEG (a JPEG source keeps its own subsampling; verified in CI). https://imagemagick.org/command-line-options/ (OFFICIAL)

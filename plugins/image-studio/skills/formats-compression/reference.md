@@ -2,7 +2,8 @@
 
 Checked 23 December 2026. OFFICIAL means the platform's or project's own page; UNOFFICIAL means third parties only.
 
-- JPEG quality default and "90 or greater, then the chroma channels are not downsampled";
+- JPEG quality default and "90 or greater, then the chroma channels are not downsampled" (CI shows a JPEG source
+  keeps its own subsampling instead, and jpeg:extent trial encodes ignore the rule);
   `-sampling-factor`, `-interlace`: https://imagemagick.org/command-line-options/ (OFFICIAL)
 - `jpeg:extent`, `png:compression-level`: https://imagemagick.org/defines/ (OFFICIAL)
 - YouTube JPG/PNG: https://support.google.com/youtube/answer/72431; Instagram API JPEG:

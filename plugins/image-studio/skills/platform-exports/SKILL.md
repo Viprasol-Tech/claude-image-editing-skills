@@ -22,7 +22,7 @@ python ${CLAUDE_SKILL_DIR}/scripts/img_platform.py plan photo.jpg --for instagra
 it only when the user agrees.
 
 - Quoting is for bash, zsh and Git Bash; add `--shell powershell` when the user will paste it into PowerShell.
-- `--text` for thumbnails with words: JPEG quality 90 or more keeps full colour detail.
+- `--text` for thumbnails with words: JPEG quality 90 with full colour detail (`-sampling-factor 4:4:4`).
 - A source smaller than the recommended size is exported at its own size where the platform accepts that
   (YouTube: 1280x720 and up), instead of being blown up.
 
@@ -58,7 +58,7 @@ it only when the user agrees.
 - **Rejected**: usually file size, format (TikTok photo posts take WebP or JPEG, not PNG; the Instagram API takes
   JPEG) or a minimum size. Run `check`.
 - **Blurry after upload**: the platform re-compressed it. Export at the documented size, not larger; for
-  thumbnails with text keep JPEG quality at 90 or more (see `formats-compression`).
+  thumbnails with text use `--text`, which keeps full colour detail (see `formats-compression`).
 - **Colours changed**: the file was Display P3 or Adobe RGB. Convert to sRGB first (`colour-management`).
 
 ## Limits to state honestly

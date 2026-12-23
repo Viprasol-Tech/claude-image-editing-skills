@@ -1,6 +1,6 @@
 ---
 name: formats-compression
-description: "Pick the right image format and shrink files without visible damage, using ImageMagick 7 - JPEG vs PNG vs WebP vs AVIF vs HEIC and where each is accepted (most upload forms want JPEG or PNG; TikTok photo posts take WebP or JPEG; AVIF is rarely accepted for uploads), JPEG quality and why 90 or more keeps full colour resolution (4:4:4) for text in thumbnails, hitting a file-size limit with -define jpeg:extent, progressive JPEG, lossless PNG optimisation, WebP and AVIF for websites, transparency, and HEIC from iPhones. Use when someone asks why an image is too big, how to get under a size limit, which format to use, why text in a thumbnail looks blurry or blocky, how to convert HEIC or WebP, or how to make images load faster on a website."
+description: "Pick the right image format and shrink files without visible damage, using ImageMagick 7 - JPEG vs PNG vs WebP vs AVIF vs HEIC and where each is accepted (most upload forms want JPEG or PNG; TikTok photo posts take WebP or JPEG; AVIF is rarely accepted for uploads), JPEG quality and chroma subsampling (set -sampling-factor 4:4:4 to keep full colour resolution for text in thumbnails), hitting a file-size limit with -define jpeg:extent, progressive JPEG, lossless PNG optimisation, WebP and AVIF for websites, transparency, and HEIC from iPhones. Use when someone asks why an image is too big, how to get under a size limit, which format to use, why text in a thumbnail looks blurry or blocky, how to convert HEIC or WebP, or how to make images load faster on a website."
 allowed-tools: Bash(python ${CLAUDE_SKILL_DIR}/../image-inspect/scripts/img_inspect.py *)
 ---
 
@@ -26,9 +26,11 @@ check `magick -list format | grep -i heic`).
 ## JPEG quality
 
 - `-quality 82` to `85` suits photos on the web. Above 92 the file grows fast for little gain.
-- **Text and thin coloured lines**: at quality 90 or more ImageMagick keeps full colour resolution (4:4:4); below
-  90 it halves it in both directions (4:2:0), which smears red and blue text. For thumbnails with words:
-  `magick thumb.png -quality 90 thumb.jpg` or `-sampling-factor 4:4:4`.
+- **Text and thin coloured lines** need full colour resolution (4:4:4). At 4:2:0 colour is stored at half the
+  width and height, which smears red and blue text. Set it explicitly:
+  `magick thumb.png -quality 90 -sampling-factor 4:4:4 thumb.jpg`.
+- Without `-sampling-factor`, ImageMagick keeps a JPEG source's subsampling; for other sources it uses 4:4:4 at
+  quality 90 or more and 4:2:0 below. `jpeg:extent` does not follow that rule, so always set it when you use both.
 - `-interlace JPEG` makes a progressive JPEG: it appears quickly at low detail, then sharpens. Often slightly
   smaller too. No platform requires it.
 - Re-saving a JPEG loses a little each time. Always export from the original.
