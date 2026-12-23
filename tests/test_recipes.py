@@ -155,6 +155,10 @@ def main() -> int:
         sh("magick phone.jpg -auto-orient -resize 1280x720^ -gravity center -extent 1280x720 "
            "+noise Gaussian -strip -define jpeg:extent=300KB small.jpg", d)
         assert (d / "small.jpg").stat().st_size <= 300 * 1024, (d / "small.jpg").stat().st_size
+        sh("magick fill.jpg -quality 90 q90.jpg", d)            # the documented quality-90 rule, no extent
+        assert info(d / "q90.jpg")["subsampling"] == "4:4:4", info(d / "q90.jpg")
+        sh("magick fill.jpg -quality 89 q89.jpg", d)
+        assert info(d / "q89.jpg")["subsampling"] == "4:2:0", info(d / "q89.jpg")
         sh("magick fill.jpg -sampling-factor 4:4:4 -quality 90 text.jpg", d)
         assert info(d / "text.jpg")["subsampling"] == "4:4:4"
         sh("magick fill.jpg -interlace JPEG prog.jpg", d)

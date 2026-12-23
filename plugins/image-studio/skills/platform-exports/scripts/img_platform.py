@@ -191,8 +191,9 @@ def plan(rep: dict, target: str, mode: str, gravity: str, quality: int, shell: s
     args.append("-strip")
     if out_ext == ".jpg":
         args += ["-quality", str(quality)]
-        if quality < 90:                            # at 90+ ImageMagick keeps full colour resolution (4:4:4)
-            args += ["-sampling-factor", "4:2:0"]
+        # 4:4:4 keeps full colour detail for text; set it explicitly, because jpeg:extent's trial encodes
+        # do not apply ImageMagick's own "quality 90+ means 4:4:4" rule
+        args += ["-sampling-factor", "4:4:4" if quality >= 90 else "4:2:0"]
         args += ["-interlace", "JPEG"]
         if s["max_bytes"]:
             args += ["-define", f"jpeg:extent={int(s['max_bytes'] * 0.95 / 1024)}KB"]
@@ -244,7 +245,7 @@ def self_test() -> None:
     cmd = unq(plan(base, "t", "fill", "north", 85))
     assert "-resize 1280x720^" in cmd and "-extent 1280x720" in cmd and "-gravity north" in cmd
     assert cmd.index("-auto-orient") < cmd.index("-strip") and "jpeg:extent=1945KB" in cmd and cmd.endswith("a-t.jpg")
-    assert "-sampling-factor 4:2:0" in cmd and "-sampling-factor" not in plan(base, "t", "fill", "north", 90)
+    assert "-sampling-factor 4:2:0" in cmd and "-sampling-factor 4:4:4" in plan(base, "t", "fill", "north", 90)
     assert "1280x720>" in unq(plan(base, "t", "fit", "center", 85))
     assert "-profile" not in cmd and "-colorspace" not in cmd and plan_notes(base, "t", "fill") == []
     p3 = dict(base, icc="Display P3")
