@@ -1,0 +1,26 @@
+{
+  "name": "image-studio",
+  "displayName": "Image Studio",
+  "version": "1.0.0",
+  "description": "Claude Code skills for local image editing with ImageMagick 7: export the documented sizes for YouTube thumbnails, Instagram, TikTok, X, LinkedIn, Open Graph, Pinterest, Shopify and Amazon; remove GPS and EXIF without turning photos sideways; convert Display P3 and CMYK to sRGB; hit file-size limits; and prepare product photos.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-image-editing-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-image-editing-skills",
+  "license": "MIT",
+  "keywords": [
+    "image-editing",
+    "imagemagick",
+    "thumbnails",
+    "social-media-images",
+    "exif",
+    "photo-privacy",
+    "image-compression",
+    "product-photos",
+    "content-creator",
+    "claude-code-skills"
+  ]
+}

@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate skills and scripts (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Validate marketplace, plugin and every skill
+        run: python tests/validate_repo.py
+      - name: Script self-tests
+        run: |
+          python plugins/image-studio/skills/image-inspect/scripts/img_inspect.py --self-test
+          python plugins/image-studio/skills/platform-exports/scripts/img_platform.py --self-test
+          python tests/test_recipes.py
+      - name: Installer smoke test
+        if: runner.os == 'Linux'
+        run: |
+          bash install.sh "$RUNNER_TEMP/skills"
+          test "$(ls "$RUNNER_TEMP/skills" | wc -l)" -eq 7
+      - name: Installer smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./install.ps1 "$env:RUNNER_TEMP\skills"
+          if ((Get-ChildItem "$env:RUNNER_TEMP\skills" -Directory).Count -ne 7) { exit 1 }
+
+  recipes:
+    name: ImageMagick 7 and exiftool recipes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install exiftool and the official ImageMagick 7 build
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libimage-exiftool-perl colord-data
+          curl -fsSL -o "$RUNNER_TEMP/magick" https://imagemagick.org/archive/binaries/magick
+          chmod +x "$RUNNER_TEMP/magick"
+          cd "$RUNNER_TEMP" && ./magick --appimage-extract > /dev/null
+          printf '#!/bin/sh\nexec "%s/squashfs-root/AppRun" "$@"\n' "$RUNNER_TEMP" | sudo tee /usr/local/bin/magick > /dev/null
+          sudo chmod +x /usr/local/bin/magick
+          magick -version
+          exiftool -ver
+      - name: Run every recipe
+        env:
+          REQUIRE_TOOLS: "1"
+        run: python tests/test_recipes.py

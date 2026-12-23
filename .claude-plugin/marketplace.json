@@ -1,0 +1,27 @@
+{
+  "name": "claude-image-editing-skills",
+  "description": "Free Claude Code skills for image editing: platform sizes, thumbnails, GPS and EXIF removal, sRGB colour, compression and product photos, with ImageMagick 7 on your own computer.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "image-studio",
+      "source": "./plugins/image-studio",
+      "description": "7 skills: image-inspect, platform-exports, resize-crop, metadata-privacy, formats-compression, colour-management and product-photos, with two offline tools that inspect image files and check them against 20 platform targets.",
+      "category": "productivity",
+      "tags": [
+        "image-editing",
+        "imagemagick",
+        "thumbnails",
+        "social-media-images",
+        "exif",
+        "photo-privacy",
+        "image-compression",
+        "product-photos",
+        "content-creator"
+      ]
+    }
+  ]
+}
