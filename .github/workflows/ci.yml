@@ -53,7 +53,7 @@ jobs:
       - name: Install exiftool and the official ImageMagick 7 build
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q libimage-exiftool-perl colord-data
-          curl -fsSL -o "$RUNNER_TEMP/magick" https://imagemagick.org/archive/binaries/magick
+          curl -fsSL -o "$RUNNER_TEMP/magick" https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-x86_64.AppImage
           chmod +x "$RUNNER_TEMP/magick"
           cd "$RUNNER_TEMP" && ./magick --appimage-extract > /dev/null
           printf '#!/bin/sh\nexec "%s/squashfs-root/AppRun" "$@"\n' "$RUNNER_TEMP" | sudo tee /usr/local/bin/magick > /dev/null
